@@ -2,25 +2,111 @@
 
 A tool for porting Minecraft Java Edition mods to Bedrock Edition addons.
 
-> ⚠️ **Early Development**: This tool provides a starting point for mod porting. Complex mods will require manual adjustments. Results vary based on mod complexity.
+> ⚠️ **Work in Progress**: This tool is under active development. Features are being tested and refined. Complex mods will require manual adjustments.
 
 ![GUI Screenshot](docs/screenshot.png)
 
-## Features
+## Features (In Development)
 
-- **Automatic Java Mod Analysis**: Analyzes .jar files and source directories to extract blocks, items, entities, recipes, and more
-- **Intelligent Mapping**: Maps Java mod concepts to their Bedrock equivalents using capability analysis
-- **Graceful Degradation**: When features can't be perfectly ported, applies appropriate fallbacks with documentation
-- **Complete Addon Generation**: Produces ready-to-use Bedrock addons with behavior packs, resource packs, and scripts
-- **Validation**: Validates generated addons against Bedrock schemas and best practices
-- **Detailed Reporting**: Generates comprehensive porting reports in Markdown, JSON, or HTML
-- **Modern GUI**: Electron-based desktop application with drag-and-drop support
+- **Java Mod Analysis**: Extracts blocks, items, entities, and recipes from .jar files and source directories
+- **Mapping Engine**: Maps Java mod concepts to Bedrock equivalents where possible
+- **Graceful Degradation**: Applies fallback strategies when features can't be directly ported
+- **Addon Generation**: Generates Bedrock addon structure with behavior packs and resource packs
+- **Validation**: Basic schema and reference validation
+- **Reporting**: Generates porting reports in Markdown, JSON, or HTML
+- **GUI Application**: Electron-based desktop interface (experimental)
 
-## Supported Mod Loaders
+## What This Tool Can Currently Do
 
-- Forge (1.12 - 1.20+)
+### ✅ Can Port Today
+- **Simple Blocks**: Basic blocks with standard properties (hardness, resistance, material)
+- **Simple Items**: Items with basic properties (stack size, durability, food values)
+- **Crafting Recipes**: Shaped, shapeless, and smelting recipes from JSON files
+- **Basic Entities**: Entity definitions with standard components (health, movement, spawning)
+- **Mod Metadata**: Extracts mod info and generates proper Bedrock manifests
+- **Asset Structure**: Maps texture/model paths to Bedrock addon structure
+
+### ⚠️ Ports with Manual Work Required
+- **Block States**: Detected but may need manual property mapping
+- **Custom Items**: Tool/weapon/armor items with custom behaviors need script work
+- **Entity Behaviors**: Basic behaviors mapped; complex AI needs manual scripting
+- **Loot Tables**: Structure converted; item references may need adjustment
+- **Lang Files**: Translations extracted; format converted to Bedrock .lang
+
+### 🚫 Cannot Port (Yet)
+- **Custom Rendering**: Shaders, custom block models with Java-specific features
+- **Mixins/ASM**: Bytecode modifications require complete reimplementation
+- **Complex GUIs**: Custom screens beyond Bedrock's form system
+- **World Generation**: Custom biomes, structures, dimensions
+- **Networking**: Custom packets and client-server communication
+- **Mod Integrations**: Cross-mod compatibility features
+
+### Best Results With
+- Small to medium-sized mods
+- Mods with mostly content additions (blocks, items, recipes)
+- Standard Forge/Fabric registration patterns
+- JSON-based recipes and loot tables
+- Mods without heavy custom logic or rendering
+
+## Implementation Status
+
+### Rust Analyzer (Java Bytecode Analysis)
+
+| Status | Feature | Description |
+|--------|---------|-------------|
+| ✅ | JAR Extraction | Extracts classes, assets, and metadata from .jar files |
+| ✅ | Bytecode Parsing | Parses Java .class files to extract class structure |
+| ✅ | Mod Loader Detection | Auto-detects Forge/Fabric/Quilt from metadata files |
+| ✅ | Metadata Parsing | Reads fabric.mod.json, mods.toml, mcmod.info |
+| ✅ | Block/Item/Entity Detection | Finds classes extending Block, Item, Entity |
+| ✅ | Recipe JSON Parsing | Parses recipe JSON files from mod assets |
+| ✅ | Event Handler Detection | Identifies `@SubscribeEvent` annotated methods |
+| ⚠️ | Behavior Detection | Recognizes method names but doesn't deeply analyze logic |
+| ⚠️ | Method Body Analysis | Captured as stubs; actual logic not translated |
+| ⚠️ | Annotation Parsing | Basic values extracted; complex structures may be missed |
+| ⚠️ | Mixin Awareness | Flags presence but can't analyze mixin targets |
+| 🚧 | Full Method Translation | Converting Java methods to intermediate representation |
+| 🚧 | Entity AI Detection | Extracting AI goal patterns from bytecode |
+| 🚧 | World Gen Detection | Identifying biome and structure registration |
+
+### TypeScript Porter (Mapping & Generation)
+
+| Status | Feature | Description |
+|--------|---------|-------------|
+| ✅ | CLI Interface | `port`, `analyze`, `validate`, `init` commands |
+| ✅ | Mapping Engine | Maps Java IR to Bedrock addon IR |
+| ✅ | Degradation Strategies | Approximate, Simplify, Script, Stub, Omit |
+| ✅ | Bedrock JSON Generation | Outputs valid addon structure with manifests |
+| ✅ | Basic Validation | Schema validation for generated files |
+| ✅ | Report Generation | Markdown, JSON, HTML report formats |
+| ✅ | .mcpack/.mcaddon Creation | Packages addons for distribution |
+| ⚠️ | Texture/Model Copying | Paths mapped but files need manual copying |
+| ⚠️ | Script Generation | Generates stubs; complex logic needs manual work |
+| 🚧 | Script API Translation | Converting behaviors to Bedrock Script API |
+| 🚧 | Entity AI Mapping | Translating AI goals to behavior packs |
+| 🚧 | Particle Effects | Java particle systems to Bedrock format |
+| 🚧 | Sound Events | Sound mapping and conversion |
+
+### GUI Application (Electron)
+
+| Status | Feature | Description |
+|--------|---------|-------------|
+| ✅ | Desktop Interface | Electron + React + Tailwind application |
+| ✅ | Drag-and-Drop | File/folder selection via drag or click |
+| ✅ | Configuration Panel | Porting options and settings |
+| ✅ | Progress Display | Visual progress during porting |
+| ⚠️ | CLI Integration | Basic connection; full workflow testing in progress |
+| 🚧 | Settings Persistence | Saving user preferences |
+
+**Legend:** ✅ Implemented | ⚠️ Partial/Basic | 🚧 In Development
+
+## Targeted Mod Loaders
+
+- Forge (1.16 - 1.20)
 - Fabric
 - Quilt
+
+> Note: Mod loader detection is heuristic-based. Results may vary depending on how mods register their content.
 
 ## Installation
 
@@ -262,6 +348,50 @@ This tool is in **active development**. It works best for:
 - Generating a starting scaffold that you can refine
 
 For complex mods, expect to manually adjust the generated output.
+
+## Roadmap
+
+### Phase 1 - Core Foundation ✅
+- [x] Project structure and CLI
+- [x] Rust-based Java bytecode analyzer
+- [x] Basic block, item, entity extraction
+- [x] Mapping engine with degradation strategies
+- [x] Bedrock addon JSON generation
+- [x] Basic validation
+- [x] Report generation (MD/JSON/HTML)
+- [x] Electron GUI scaffold
+
+### Phase 2 - Improved Analysis (In Progress)
+- [ ] Better Forge annotation detection
+- [ ] Fabric mixin awareness
+- [ ] Recipe pattern recognition improvements
+- [ ] Texture/model file copying
+- [ ] GUI ↔ CLI integration testing
+
+### Phase 3 - Enhanced Generation
+- [ ] Script API code generation for behaviors
+- [ ] Entity AI mapping
+- [ ] Particle effect conversion
+- [ ] Sound event mapping
+- [ ] Loot table conversion improvements
+
+### Phase 4 - Polish & Distribution
+- [ ] Comprehensive test suite with real mods
+- [ ] Pre-built binaries (Windows, macOS, Linux)
+- [ ] Documentation and tutorials
+- [ ] Community feedback integration
+
+## Planned Features
+
+Long-term goals for the tool:
+
+- [ ] Expand Rust analyzer to detect behaviors and events
+- [ ] Implement full IR schema for blocks, items, entities, recipes
+- [ ] Add Fabric and Quilt registry detection
+- [ ] Improve mapping engine with pattern-based rules
+- [ ] Add AI-assisted behavior translation
+- [ ] Implement worldgen degradation strategies
+- [ ] Add automated test suite with sample mods
 
 ## Contributing
 
