@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+rust-analyzer/target/
+gui/dist/
+
+# IDE
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Test outputs
+coverage/
+.nyc_output/
+test-output/
+test-output2/
+test-mods/
+test-addon/
+
+# Temp files
+tmp/
+temp/
+*.tmp
+
+# Output packs
+output/
+*.mcpack
+*.mcaddon

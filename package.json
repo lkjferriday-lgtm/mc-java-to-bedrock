@@ -1,0 +1,62 @@
+{
+  "name": "java-to-bedrock-mod-porter",
+  "version": "1.0.0",
+  "description": "Fully autonomous Java Minecraft mod to Bedrock add-on porting tool",
+  "main": "dist/index.js",
+  "bin": {
+    "modporter": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "build:rust": "cd rust-analyzer && cargo build --release",
+    "build:gui": "cd gui && npm run build",
+    "build:all": "npm run build:rust && npm run build && npm run build:gui",
+    "start": "node dist/cli.js",
+    "start:gui": "electron gui/dist/main.js",
+    "dev": "ts-node src/cli.ts",
+    "dev:gui": "cd gui && npm run dev",
+    "test": "jest",
+    "lint": "eslint src/**/*.ts",
+    "package": "cd gui && npm run package"
+  },
+  "keywords": [
+    "minecraft",
+    "bedrock",
+    "java",
+    "mod",
+    "porting",
+    "addon"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "adm-zip": "^0.5.10",
+    "chalk": "^4.1.2",
+    "commander": "^11.1.0",
+    "glob": "^10.3.10",
+    "js-yaml": "^4.1.0",
+    "json5": "^2.2.3",
+    "ora": "^5.4.1",
+    "semver": "^7.5.4",
+    "uuid": "^9.0.1",
+    "winston": "^3.11.0"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.5",
+    "@types/glob": "^8.1.0",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^20.10.0",
+    "@types/semver": "^7.5.6",
+    "@types/uuid": "^9.0.7",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.55.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.1",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.3.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,43 @@
+[package]
+name = "java-mod-analyzer"
+version = "1.0.0"
+edition = "2021"
+description = "High-performance Java mod analysis for Bedrock porting"
+
+[[bin]]
+name = "java-analyzer"
+path = "src/main.rs"
+
+[dependencies]
+# Java bytecode parsing
+cafebabe = "0.6"
+classfile-parser = "0.3"
+
+# JSON serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# File handling
+walkdir = "2.4"
+zip = "0.6"
+
+# CLI
+clap = { version = "4.4", features = ["derive"] }
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Logging
+log = "0.4"
+env_logger = "0.10"
+
+# Regex for pattern matching
+regex = "1.10"
+
+# Parallel processing
+rayon = "1.8"
+
+[profile.release]
+opt-level = 3
+lto = true
