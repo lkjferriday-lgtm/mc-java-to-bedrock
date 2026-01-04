@@ -1,10 +1,34 @@
 # Java-to-Bedrock Mod Porter
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Node.js](https://img.shields.io/badge/Node.js-18%2B-green.svg)](https://nodejs.org/)
+[![Rust](https://img.shields.io/badge/Rust-1.70%2B-orange.svg)](https://www.rust-lang.org/)
+[![Status](https://img.shields.io/badge/Status-Work%20in%20Progress-blue.svg)]()
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0%2B-blue.svg)](https://www.typescriptlang.org/)
+
 A tool for porting Minecraft Java Edition mods to Bedrock Edition addons.
 
 > ⚠️ **Work in Progress**: This tool is under active development. Features are being tested and refined. Complex mods will require manual adjustments.
 
 ![GUI Screenshot](docs/screenshot.png)
+
+## Quick Start
+
+1. **Download or build the tool** ([see Installation](#installation))
+   ```bash
+   git clone https://github.com/JacYosAkiCra/MinecraftJavatoBedrockPorter.git
+   cd MinecraftJavatoBedrockPorter
+   npm install && npm run build
+   ```
+
+2. **Run the GUI** ([see Usage](#gui-application))
+   ```bash
+   cd gui && npm install && npm run build && npm run start
+   ```
+
+3. **Drag a simple Forge mod** (e.g., 1.16–1.20 content mod) into the window ([see What This Tool Can Currently Do](#what-this-tool-can-currently-do))
+
+4. **Review the generated addon and porting report** ([see Output Structure](#output-structure))
 
 ## Features (In Development)
 
@@ -47,6 +71,14 @@ A tool for porting Minecraft Java Edition mods to Bedrock Edition addons.
 - Standard Forge/Fabric registration patterns
 - JSON-based recipes and loot tables
 - Mods without heavy custom logic or rendering
+
+## Tested Mods
+
+| Mod | Loader | Version | Result | Notes |
+|-----|--------|---------|--------|-------|
+| *None yet* | - | - | - | Testing in progress |
+
+> **Help wanted!** If you test this tool with a mod, please [open an issue](https://github.com/JacYosAkiCra/MinecraftJavatoBedrockPorter/issues) with your results so we can update this list.
 
 ## Implementation Status
 
