@@ -1,6 +1,8 @@
 # Java-to-Bedrock Mod Porter
 
-A fully autonomous tool for porting Minecraft Java Edition mods to Bedrock Edition addons.
+A tool for porting Minecraft Java Edition mods to Bedrock Edition addons.
+
+> ⚠️ **Early Development**: This tool provides a starting point for mod porting. Complex mods will require manual adjustments. Results vary based on mod complexity.
 
 ![GUI Screenshot](docs/screenshot.png)
 
@@ -248,6 +250,18 @@ Create a `modporter.config.json` file for project-specific settings:
 - **Complex GUIs**: Limited to Bedrock's form system (dialogs, action forms)
 - **World generation**: Significant differences in biome and structure systems
 - **Networking**: Custom packets require Script API reimplementation
+- **Complex logic**: Java methods are stubbed; manual Script API implementation needed
+- **Pattern detection**: Heuristic-based; may not recognize custom registration patterns
+- **Textures**: Paths are mapped but images need manual copying to output
+
+## Current Status
+
+This tool is in **active development**. It works best for:
+- Simple mods with standard blocks, items, and recipes
+- Mods using common Forge/Fabric registration patterns
+- Generating a starting scaffold that you can refine
+
+For complex mods, expect to manually adjust the generated output.
 
 ## Contributing
 
